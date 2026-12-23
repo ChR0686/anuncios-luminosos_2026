@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaLab Anuncios | Fabricación e Instalación de Anuncios Luminosos en Guadalajara</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0a0a0f',
+                        darkcard: '#12121a',
+                        neoncyan: '#00f2ff',
+                        neonamber: '#ffbe0b',
+                        neonmagenta: '#ff006e',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para efectos de neón y estética oscura */
+        body {
+            background-color: #0a0a0f;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.7), 0 0 25px rgba(0, 242, 255, 0.4);
+        }
+
+        .text-glow-amber {
+            text-shadow: 0 0 10px rgba(255, 190, 11, 0.7), 0 0 25px rgba(255, 190, 11, 0.4);
+        }
+
+        .text-glow-magenta {
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.7), 0 0 25px rgba(255, 0, 110, 0.4);
+        }
+
+        .btn-neon-cyan {
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-neon-cyan:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.8), 0 0 40px rgba(0, 242, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .card-neon {
+            background: rgba(18, 18, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s ease;
+        }
+
+        .card-neon:hover {
+            border-color: rgba(0, 242, 255, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(0, 242, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        /* Fondo con retícula sutil y luces ambientales */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Animación sutil para elementos neón */
+        @keyframes flicker {
+            0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+                opacity: 1;
+            }
+            20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+                opacity: 0.75;
+            }
+        }
+        .neon-flicker {
+            animation: flicker 6s infinite alternate;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f2ff;
+        }
+
+        /* Animación de entrada para filtros de galería */
+        .gallery-item {
+            transition: all 0.4s ease;
+        }
+        .gallery-item.hidden-item {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-neoncyan selection:text-darkbg">
+
+    <!-- 1. NAVBAR FIJA -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-darkbg/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Tipográfico Neón -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-neoncyan/20 to-neonmagenta/20 border border-neoncyan/50 flex items-center justify-center shadow-[0_0_15px_rgba(0,242,255,0.3)]">
+                        <i class="fa-solid fa-bolt text-neoncyan text-lg group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-tight text-white">
+                        Lumina<span class="text-neoncyan text-glow-cyan">Lab</span>
+                    </span>
+                </a>
+
+                <!-- Enlaces de Navegación (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios" class="text-sm font-medium text-slate-300 hover:text-neoncyan transition-colors">Servicios</a>
+                    <a href="#galeria" class="text-sm font-medium text-slate-300 hover:text-neoncyan transition-colors">Galería</a>
+                    <a href="#proceso" class="text-sm font-medium text-slate-300 hover:text-neoncyan transition-colors">Proceso</a>
+                    <a href="#cotizar" class="text-sm font-medium text-slate-300 hover:text-neoncyan transition-colors">Cotizar</a>
+                </nav>
+
+                <!-- Botón rápido WhatsApp & Menú Móvil -->
+                <div class="flex items-center space-x-3">
+                    <a href="https://wa.me/523300000000?text=Hola%20LuminaLab,%20me%20interesa%20cotizar%20un%20anuncio%20luminoso." target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center space-x-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/40 px-4 py-2.5 rounded-full text-sm font-semibold transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp</span>
+                    </a>
+
+                    <!-- Botón Hamburguesa Móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg bg-white/5 border border-white/10 text-slate-200 hover:text-neoncyan focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darkcard/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-neoncyan">Servicios</a>
+            <a href="#galeria" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-neoncyan">Galería</a>
+            <a href="#proceso" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-neoncyan">Proceso</a>
+            <a href="#cotizar" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-neoncyan">Cotizar</a>
+            <a href="https://wa.me/523300000000?text=Hola%20LuminaLab,%20me%20interesa%20cotizar%20un%20anuncio%20luminoso." target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center space-x-2 mt-4 bg-emerald-500 text-darkbg px-4 py-3 rounded-xl font-bold">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Contactar por WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+        <!-- Luces ambientales de fondo (Glow blobs) -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 md:w-96 md:h-96 bg-neoncyan/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-72 h-72 md:w-96 md:h-96 bg-neonmagenta/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-neonamber/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Badge superior -->
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 border border-neoncyan/30 text-neoncyan text-xs sm:text-sm font-medium mb-8 shadow-[0_0_15px_rgba(0,242,255,0.15)]">
+                <span class="w-2 h-2 rounded-full bg-neoncyan animate-ping"></span>
+                <span>Fabricación e instalación en toda la ZMG</span>
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-6">
+                Haz que tu negocio <br class="hidden sm:block">
+                <span class="text-neoncyan text-glow-cyan neon-flicker">brille día y noche</span>
+            </h1>
+
+            <!-- Subtítulo -->
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-slate-300 leading-relaxed mb-10">
+                Especialistas en fabricación, instalación y mantenimiento de anuncios luminosos, letras 3D, cajas de luz y neón flex en Guadalajara y Jalisco. Transformamos tu fachada en un imán de clientes.
+            </p>
+
+            <!-- Botones de Acción -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+                <a href="#cotizar" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-neoncyan text-darkbg font-bold px-8 py-4 rounded-xl btn-neon-cyan text-base">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>Cotizar mi Anuncio</span>
+                </a>
+                <a href="#galeria" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white/5 hover:bg-white/10 text-white border border-white/20 hover:border-neonamber/60 font-semibold px-8 py-4 rounded-xl transition-all text-base">
+                    <i class="fa-solid fa-images text-neonamber"></i>
+                    <span>Ver Trabajos</span>
+                </a>
+            </div>
+
+            <!-- Métricas de confianza rápidas -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto mt-16 pt-10 border-t border-white/10">
+                <div>
+                    <p class="font-display font-bold text-2xl sm:text-3xl text-neonamber text-glow-amber">+350</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Anuncios instalados</p>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-2xl sm:text-3xl text-neoncyan text-glow-cyan">2 Años</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Garantía en iluminación LED</p>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <p class="font-display font-bold text-2xl sm:text-3xl text-white">100%</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Materiales resistentes al sol y lluvia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE SERVICIOS -->
+    <section id="servicios" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-neoncyan text-sm font-semibold uppercase tracking-widest">Nuestros Servicios</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3">
+                    Soluciones luminosas a la medida de tu marca
+                </h2>
+                <p class="text-slate-400 mt-4 text-sm sm:text-base">
+                    Fabricamos en taller propio con acrílicos de alto impacto, aluminio anodizado y módulos LED certificados IP67.
+                </p>
+            </div>
+
+            <!-- Grid de 6 Tarjetas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Servicio 1 -->
+                <div class="card-neon rounded-2xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-neoncyan/10 border border-neoncyan/30 flex items-center justify-center mb-6 group-hover:shadow-[0_0_20px_rgba(0,242,255,0.4)] transition-shadow">
+                            <i class="fa-solid fa-font text-2xl text-neoncyan"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Letras 3D en Acrílico y Aluminio</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Elegancia y volumen real para tu fachada. Disponibles en versión <span class="text-slate-200">retroiluminada (efecto halo)</span> o iluminadas al frente con luz fría, cálida o RGB.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-neoncyan text-xs font-semibold uppercase tracking-wider">
+                        <span>Alta durabilidad exterior</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="card-neon rounded-2xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-neonamber/10 border border-neonamber/30 flex items-center justify-center mb-6 group-hover:shadow-[0_0_20px_rgba(255,190,11,0.4)] transition-shadow">
+                            <i class="fa-regular fa-square-full text-2xl text-neonamber"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Cajas de Luz (Lightboxes)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Fabricadas en estructura metálica reforzada con vista en <span class="text-slate-200">lona translúcida tensada o acrílico</span>. Máxima visibilidad a distancia a una excelente inversión.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-neonamber text-xs font-semibold uppercase tracking-wider">
+                        <span>Una o doble vista</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="card-neon rounded-2xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-neonmagenta/10 border border-neonmagenta/30 flex items-center justify-center mb-6 group-hover:shadow-[0_0_20px_rgba(255,0,110,0.4)] transition-shadow">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl text-neonmagenta"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Neón Flex Personalizado</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Ideales para interiores, restaurantes, barberías, oficinas y eventos. Bases en acrílico cristal cortado a láser con colores vibrantes, seguros y de bajo consumo.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-neonmagenta text-xs font-semibold uppercase tracking-wider">
+                        <span>Listos para conectar</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="card-neon rounded-2xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-indigo-500/10 border border-indigo-400/30 flex items-center justify-center mb-6 group-hover:shadow-[0_0_20px_rgba(129,140,248,0.4)] transition-shadow">
+                            <i class="fa-solid fa-store text-2xl text-indigo-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Toldos y Estructuras Metálicas</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Diseño, herrería y montaje de toldos luminosos, faldones en panel de aluminio compuesto (Alucobond) y marcos estructurales para plazas comerciales.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-indigo-400 text-xs font-semibold uppercase tracking-wider">
+                        <span>Ingeniería y montaje seguro</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="card-neon rounded-2xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-center mb-6 group-hover:shadow-[0_0_20px_rgba(52,211,153,0.4)] transition-shadow">
+                            <i class="fa-solid fa-screwdriver-wrench text-2xl text-emerald-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Mantenimiento y Reparación LED</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            ¿Tu anuncio parpadea o está parcialmente apagado? Realizamos diagnóstico, cambio de fuentes de poder, módulos LED, limpieza y renovación de lonas.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+                        <span>Servicio rápido en ZMG</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Servicio 6 -->
+                <div class="card-neon rounded-2xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center mb-6 group-hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-shadow">
+                            <i class="fa-solid fa-signs-post text-2xl text-sky-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Señalización Corporativa y Directorios</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Identificación interior y exterior para edificios, clínicas y empresas. Directorios en acrílico, tótems informativos y señalética con acabados profesionales.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-sky-400 text-xs font-semibold uppercase tracking-wider">
+                        <span>Acabados premium</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GALERÍA DE PROYECTOS CON FILTROS INTERACTIVOS -->
+    <section id="galeria" class="py-20 sm:py-28 bg-white/[0.015] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-neonamber text-sm font-semibold uppercase tracking-widest">Portafolio</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3">
+                        Proyectos que ya están brillando
+                    </h2>
+                </div>
+
+                <!-- Botones de Filtro -->
+                <div class="flex flex-wrap gap-2" id="gallery-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold transition-all bg-neoncyan text-darkbg shadow-[0_0_15px_rgba(0,242,255,0.4)]">
+                        Todos
+                    </button>
+                    <button data-filter="letras" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-neoncyan/50">
+                        Letras 3D
+                    </button>
+                    <button data-filter="neon" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-neonmagenta/50">
+                        Neón Flex
+                    </button>
+                    <button data-filter="cajas" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-neonamber/50">
+                        Cajas de Luz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Proyectos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="gallery-grid">
+                <!-- Proyecto 1: Letras 3D -->
+                <div class="gallery-item card-neon rounded-2xl overflow-hidden group" data-category="letras">
+                    <div class="h-56 relative bg-gradient-to-br from-slate-900 via-cyan-950 to-darkbg flex items-center justify-center p-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,242,255,0.22),transparent_70%)]"></div>
+                        <span class="relative z-10 font-display font-bold text-3xl tracking-widest text-white text-glow-cyan border-b-2 border-neoncyan pb-1">
+                            NOVA DENTAL
+                        </span>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-darkbg/80 border border-neoncyan/40 text-neoncyan text-xs font-semibold">
+                            Letras 3D
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white">Clínica Nova Dental</h3>
+                        <p class="text-slate-400 text-sm mt-2">Letras 3D en aluminio negro con acrílico blanco opal e iluminación LED frontal neutra.</p>
+                        <div class="flex items-center text-xs text-slate-500 mt-4">
+                            <i class="fa-solid fa-location-dot text-neoncyan mr-1.5"></i>
+                            <span>Zapopan, Providencia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2: Neón Flex -->
+                <div class="gallery-item card-neon rounded-2xl overflow-hidden group" data-category="neon">
+                    <div class="h-56 relative bg-gradient-to-br from-slate-900 via-fuchsia-950 to-darkbg flex items-center justify-center p-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,0,110,0.25),transparent_70%)]"></div>
+                        <span class="relative z-10 font-display font-bold text-3xl italic text-white text-glow-magenta neon-flicker">
+                            ¡Más Café!
+                        </span>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-darkbg/80 border border-neonmagenta/40 text-neonmagenta text-xs font-semibold">
+                            Neón Flex
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white">Café Bruma</h3>
+                        <p class="text-slate-400 text-sm mt-2">Letrero neón flex bicolor (magenta y blanco cálido) sobre base de acrílico cristal cortado a láser.</p>
+                        <div class="flex items-center text-xs text-slate-500 mt-4">
+                            <i class="fa-solid fa-location-dot text-neonmagenta mr-1.5"></i>
+                            <span>Guadalajara, Col. Americana</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3: Cajas de Luz -->
+                <div class="gallery-item card-neon rounded-2xl overflow-hidden group" data-category="cajas">
+                    <div class="h-56 relative bg-gradient-to-br from-slate-900 via-amber-950 to-darkbg flex items-center justify-center p-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,190,11,0.2),transparent_70%)]"></div>
+                        <div class="relative z-10 border-4 border-neonamber/80 bg-darkbg/80 px-6 py-3 rounded-lg shadow-[0_0_25px_rgba(255,190,11,0.45)]">
+                            <span class="font-display font-bold text-2xl tracking-wider text-neonamber text-glow-amber">
+                                FARMACIA 24H
+                            </span>
+                        </div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-darkbg/80 border border-neonamber/40 text-neonamber text-xs font-semibold">
+                            Caja de Luz
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white">Farmacia Central</h3>
+                        <p class="text-slate-400 text-sm mt-2">Caja de luz doble vista de 3.0 x 1.2 m en lona translúcida de alta resolución e iluminación LED interior.</p>
+                        <div class="flex items-center text-xs text-slate-500 mt-4">
+                            <i class="fa-solid fa-location-dot text-neonamber mr-1.5"></i>
+                            <span>Tlaquepaque, Centro</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 4: Letras 3D -->
+                <div class="gallery-item card-neon rounded-2xl overflow-hidden group" data-category="letras">
+                    <div class="h-56 relative bg-gradient-to-br from-slate-900 via-amber-900/40 to-darkbg flex items-center justify-center p-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,190,11,0.18),transparent_70%)]"></div>
+                        <span class="relative z-10 font-display font-bold text-3xl tracking-widest text-amber-200 text-glow-amber">
+                            VALENTINO
+                        </span>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-darkbg/80 border border-neoncyan/40 text-neoncyan text-xs font-semibold">
+                            Letras 3D
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white">Boutique Valentino</h3>
+                        <p class="text-slate-400 text-sm mt-2">Letras metálicas con acabado dorado cepillado e iluminación indirecta tipo halo cálido.</p>
+                        <div class="flex items-center text-xs text-slate-500 mt-4">
+                            <i class="fa-solid fa-location-dot text-neoncyan mr-1.5"></i>
+                            <span>Zapopan, Puerta de Hierro</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5: Neón Flex -->
+                <div class="gallery-item card-neon rounded-2xl overflow-hidden group" data-category="neon">
+                    <div class="h-56 relative bg-gradient-to-br from-slate-900 via-cyan-950 to-darkbg flex items-center justify-center p-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,242,255,0.22),transparent_70%)]"></div>
+                        <span class="relative z-10 font-display font-bold text-2xl sm:text-3xl tracking-wide text-neoncyan text-glow-cyan">
+                            <i class="fa-solid fa-scissors mr-2"></i>BARBER STUDIO
+                        </span>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-darkbg/80 border border-neonmagenta/40 text-neonmagenta text-xs font-semibold">
+                            Neón Flex
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white">The Barber Studio</h3>
+                        <p class="text-slate-400 text-sm mt-2">Logotipo en neón flex cian eléctrico instalado en muro principal de recepción con regulador de brillo.</p>
+                        <div class="flex items-center text-xs text-slate-500 mt-4">
+                            <i class="fa-solid fa-location-dot text-neonmagenta mr-1.5"></i>
+                            <span>Tonalá, Jalisco</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 6: Cajas de Luz -->
+                <div class="gallery-item card-neon rounded-2xl overflow-hidden group" data-category="cajas">
+                    <div class="h-56 relative bg-gradient-to-br from-slate-900 via-emerald-950 to-darkbg flex items-center justify-center p-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.22),transparent_70%)]"></div>
+                        <div class="relative z-10 border-2 border-white/60 bg-emerald-950/60 px-6 py-3 rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                            <span class="font-display font-bold text-2xl tracking-wide text-white">
+                                FITNESS CLUB
+                            </span>
+                        </div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-darkbg/80 border border-neonamber/40 text-neonamber text-xs font-semibold">
+                            Caja de Luz
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white">Apex Fitness Club</h3>
+                        <p class="text-slate-400 text-sm mt-2">Caja de luz exterior en acrílico con recorte de vinil translúcido y marco de aluminio negro mate.</p>
+                        <div class="flex items-center text-xs text-slate-500 mt-4">
+                            <i class="fa-solid fa-location-dot text-neonamber mr-1.5"></i>
+                            <span>Guadalajara, Chapalita</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. NUESTRO PROCESO EN 4 PASOS -->
+    <section id="proceso" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-neonmagenta text-sm font-semibold uppercase tracking-widest">Cómo trabajamos</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3">
+                    De la idea a tu fachada iluminada
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Paso 1 -->
+                <div class="card-neon rounded-2xl p-6 relative">
+                    <span class="font-display font-bold text-5xl text-neoncyan/20 absolute top-4 right-5">01</span>
+                    <div class="w-12 h-12 rounded-xl bg-neoncyan/10 border border-neoncyan/40 flex items-center justify-center text-neoncyan mb-5">
+                        <i class="fa-solid fa-ruler-combined text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Asesoría y Medición</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Visitamos tu local o revisamos fotos de tu fachada para recomendarte el tamaño, material y tipo de luz ideal.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="card-neon rounded-2xl p-6 relative">
+                    <span class="font-display font-bold text-5xl text-neonamber/20 absolute top-4 right-5">02</span>
+                    <div class="w-12 h-12 rounded-xl bg-neonamber/10 border border-neonamber/40 flex items-center justify-center text-neonamber mb-5">
+                        <i class="fa-solid fa-cube text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Diseño y Render 3D</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Te enviamos una vista previa realista de cómo lucirá tu anuncio de día y de noche antes de entrar a producción.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="card-neon rounded-2xl p-6 relative">
+                    <span class="font-display font-bold text-5xl text-neonmagenta/20 absolute top-4 right-5">03</span>
+                    <div class="w-12 h-12 rounded-xl bg-neonmagenta/10 border border-neonmagenta/40 flex items-center justify-center text-neonmagenta mb-5">
+                        <i class="fa-solid fa-industry text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Fabricación en Taller</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Corte CNC y láser de precisión, armado con aluminio/acrílico y pruebas eléctricas rigurosas con módulos LED IP67.
+                    </p>
+                </div>
+
+                <!-- Paso 4 -->
+                <div class="card-neon rounded-2xl p-6 relative">
+                    <span class="font-display font-bold text-5xl text-emerald-400/20 absolute top-4 right-5">04</span>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-400 mb-5">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Instalación y Garantía</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Montaje limpio y seguro por técnicos capacitados. Incluye 2 años de garantía en iluminación y fuente de poder.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CALCULADORA / FORMULARIO INTERACTIVO DE COTIZACIÓN RÁPIDA -->
+    <section id="cotizar" class="py-20 sm:py-28 relative overflow-hidden">
+        <!-- Luz ambiental -->
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-80 h-80 bg-neoncyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-neoncyan text-sm font-semibold uppercase tracking-widest">Presupuesto Estimado</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3">
+                    Calcula tu anuncio en segundos
+                </h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Obtén un rango orientativo en MXN y envíanos los detalles directo a WhatsApp para darte una cotización formal.
+                </p>
+            </div>
+
+            <div class="card-neon rounded-3xl p-6 sm:p-10 border border-neoncyan/20 shadow-[0_0_40px_rgba(0,242,255,0.08)]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Controles del Formulario -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Tipo de Anuncio -->
+                        <div>
+                            <label for="calc-type" class="block text-sm font-medium text-slate-200 mb-2">
+                                Tipo de Anuncio
+                            </label>
+                            <select id="calc-type" class="w-full bg-darkbg border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neoncyan transition-colors">
+                                <option value="letras3d" data-min="5500" data-max="7500">Letras 3D (Acrílico / Aluminio)</option>
+                                <option value="caja" data-min="2800" data-max="4000">Caja de Luz (Lona / Acrílico)</option>
+                                <option value="neon" data-min="3800" data-max="5200">Neón Flex Personalizado</option>
+                                <option value="toldo" data-min="3200" data-max="4800">Toldo / Estructura Luminosa</option>
+                            </select>
+                        </div>
+
+                        <!-- Dimensiones: Ancho y Alto -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <label for="calc-width" class="font-medium text-slate-200">Ancho</label>
+                                    <span class="text-neoncyan font-semibold" id="width-val">2.0 m</span>
+                                </div>
+                                <input id="calc-width" type="range" min="0.5" max="8" step="0.5" value="2" class="w-full accent-neoncyan cursor-pointer">
+                                <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                    <span>0.5m</span>
+                                    <span>8m</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <label for="calc-height" class="font-medium text-slate-200">Alto</label>
+                                    <span class="text-neoncyan font-semibold" id="height-val">0.8 m</span>
+                                </div>
+                                <input id="calc-height" type="range" min="0.3" max="3" step="0.1" value="0.8" class="w-full accent-neoncyan cursor-pointer">
+                                <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                    <span>0.3m</span>
+                                    <span>3m</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Iluminación y Zona -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-200 mb-2">¿Con iluminación LED?</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" id="light-yes" class="py-2.5 rounded-xl text-sm font-semibold border border-neoncyan bg-neoncyan/15 text-neoncyan transition-all">
+                                        Sí, con luz
+                                    </button>
+                                    <button type="button" id="light-no" class="py-2.5 rounded-xl text-sm font-semibold border border-white/15 bg-darkbg text-slate-400 hover:text-white transition-all">
+                                        No (sin luz)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="calc-zone" class="block text-sm font-medium text-slate-200 mb-2">Zona de Instalación</label>
+                                <select id="calc-zone" class="w-full bg-darkbg border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-neoncyan transition-colors">
+                                    <option value="Guadalajara">Guadalajara</option>
+                                    <option value="Zapopan">Zapopan</option>
+                                    <option value="Tlaquepaque">Tlaquepaque</option>
+                                    <option value="Tonalá">Tonalá</option>
+                                    <option value="Tlajomulco">Tlajomulco</option>
+                                    <option value="Otro municipio de Jalisco">Otro municipio de Jalisco</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Resultado en Tiempo Real -->
+                    <div class="lg:col-span-5 bg-darkbg/90 border border-white/10 rounded-2xl p-6 sm:p-8 text-center flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Rango Estimado Orientativo</span>
+                            <div class="mt-4 mb-2">
+                                <p id="calc-result" class="font-display font-bold text-3xl sm:text-4xl text-neonamber text-glow-amber">
+                                    $8,800 - $12,000
+                                </p>
+                                <span class="text-xs text-slate-400 font-medium">MXN (Aproximado)</span>
+                            </div>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-3 mb-6">
+                                *El precio final puede variar según la altura de instalación, tipografía y complejidad del diseño.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button type="button" id="send-wa-btn" class="w-full inline-flex items-center justify-center space-x-2 bg-emerald-500 hover:bg-emerald-400 text-darkbg font-bold py-4 px-6 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(16,185,129,0.6)]">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Enviar cotización por WhatsApp</span>
+                            </button>
+                            <p class="text-[11px] text-slate-500">
+                                <i class="fa-solid fa-lock mr-1"></i> Respuesta en menos de 15 minutos en horario hábil.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER COMPLETO -->
+    <footer class="bg-darkcard border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Columna 1: Marca -->
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-neoncyan/15 border border-neoncyan/40 flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-neoncyan"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">
+                            Lumina<span class="text-neoncyan">Lab</span>
+                        </span>
+                    </a>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                        Especialistas en hacer destacar tu marca con anuncios luminosos de alta calidad en toda el Área Metropolitana de Guadalajara.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-neoncyan/20 border border-white/10 hover:border-neoncyan/40 flex items-center justify-center text-slate-300 hover:text-neoncyan transition-all">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-neonmagenta/20 border border-white/10 hover:border-neonmagenta/40 flex items-center justify-center text-slate-300 hover:text-neonmagenta transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-neonamber/20 border border-white/10 hover:border-neonamber/40 flex items-center justify-center text-slate-300 hover:text-neonamber transition-all">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Enlaces -->
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#servicios" class="hover:text-neoncyan transition-colors">Servicios</a></li>
+                        <li><a href="#galeria" class="hover:text-neoncyan transition-colors">Galería de Proyectos</a></li>
+                        <li><a href="#proceso" class="hover:text-neoncyan transition-colors">Nuestro Proceso</a></li>
+                        <li><a href="#cotizar" class="hover:text-neoncyan transition-colors">Calculadora de Cotización</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Horarios -->
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Horarios de Atención</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex justify-between">
+                            <span>Lunes a Viernes:</span>
+                            <span class="text-slate-200">9:00 - 18:30</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sábados:</span>
+                            <span class="text-slate-200">9:00 - 14:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Domingos:</span>
+                            <span class="text-slate-500">Cerrado</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Cobertura y Contacto -->
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Cobertura</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                        <i class="fa-solid fa-location-dot text-neoncyan mr-1.5"></i>
+                        Área Metropolitana de Guadalajara: Guadalajara, Zapopan, Tlaquepaque, Tonalá y Tlajomulco.
+                    </p>
+                    <p class="text-sm text-slate-300">
+                        <i class="fa-solid fa-phone text-neonamber mr-1.5"></i>
+                        +52 33 0000 0000
+                    </p>
+                </div>
+            </div>
+
+            <!-- Barra Inferior -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 LuminaLab Anuncios. Todos los derechos reservados.</p>
+                <p>Sitio web desarrollado por <span class="text-slate-400 font-medium">Chris Reyes</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript Interactiva -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. Menú Móvil ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-xmark');
+                });
+            });
+
+            // --- 2. Filtros Interactivos de la Galería ---
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+
+                    // Actualizar estado visual de los botones
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-neoncyan', 'text-darkbg', 'shadow-[0_0_15px_rgba(0,242,255,0.4)]');
+                        b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+                    });
+                    btn.classList.add('active', 'bg-neoncyan', 'text-darkbg', 'shadow-[0_0_15px_rgba(0,242,255,0.4)]');
+                    btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+
+                    // Filtrar tarjetas
+                    galleryItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            item.classList.remove('hidden-item');
+                        } else {
+                            item.classList.add('hidden-item');
+                        }
+                    });
+                });
+            });
+
+            // --- 3. Calculadora de Cotización en Tiempo Real ---
+            const calcType = document.getElementById('calc-type');
+            const calcWidth = document.getElementById('calc-width');
+            const calcHeight = document.getElementById('calc-height');
+            const widthVal = document.getElementById('width-val');
+            const heightVal = document.getElementById('height-val');
+            const lightYes = document.getElementById('light-yes');
+            const lightNo = document.getElementById('light-no');
+            const calcZone = document.getElementById('calc-zone');
+            const calcResult = document.getElementById('calc-result');
+            const sendWaBtn = document.getElementById('send-wa-btn');
+
+            let hasLighting = true;
+
+            function formatMXN(num) {
+                return '$' + Math.round(num).toLocaleString('es-MX');
+            }
+
+            function updateCalculation() {
+                const selectedOption = calcType.options[calcType.selectedIndex];
+                const minRate = parseFloat(selectedOption.getAttribute('data-min'));
+                const maxRate = parseFloat(selectedOption.getAttribute('data-max'));
+
+                const w = parseFloat(calcWidth.value);
+                const h = parseFloat(calcHeight.value);
+
+                widthVal.textContent = w.toFixed(1) + ' m';
+                heightVal.textContent = h.toFixed(1) + ' m';
+
+                // Área mínima facturable 1 m2 para no subestimar costos fijos
+                const area = Math.max(1, w * h);
+
+                // Factor por iluminación
+                const lightFactor = hasLighting ? 1 : 0.7;
+
+                // Cargo ligero por traslado fuera de ZMG
+                const zoneExtra = calcZone.value === 'Otro municipio de Jalisco' ? 800 : 0;
+
+                const totalMin = (minRate * area * lightFactor) + zoneExtra;
+                const totalMax = (maxRate * area * lightFactor) + zoneExtra;
+
+                calcResult.textContent = `${formatMXN(totalMin)} - ${formatMXN(totalMax)}`;
+            }
+
+            // Toggle Iluminación
+            lightYes.addEventListener('click', () => {
+                hasLighting = true;
+                lightYes.className = 'py-2.5 rounded-xl text-sm font-semibold border border-neoncyan bg-neoncyan/15 text-neoncyan transition-all';
+                lightNo.className = 'py-2.5 rounded-xl text-sm font-semibold border border-white/15 bg-darkbg text-slate-400 hover:text-white transition-all';
+                updateCalculation();
+            });
+
+            lightNo.addEventListener('click', () => {
+                hasLighting = false;
+                lightNo.className = 'py-2.5 rounded-xl text-sm font-semibold border border-neoncyan bg-neoncyan/15 text-neoncyan transition-all';
+                lightYes.className = 'py-2.5 rounded-xl text-sm font-semibold border border-white/15 bg-darkbg text-slate-400 hover:text-white transition-all';
+                updateCalculation();
+            });
+
+            // Escuchar cambios
+            calcType.addEventListener('change', updateCalculation);
+            calcWidth.addEventListener('input', updateCalculation);
+            calcHeight.addEventListener('input', updateCalculation);
+            calcZone.addEventListener('change', updateCalculation);
+
+            // Generar enlace y abrir WhatsApp
+            sendWaBtn.addEventListener('click', () => {
+                const tipo = calcType.options[calcType.selectedIndex].text;
+                const ancho = calcWidth.value;
+                const alto = calcHeight.value;
+                const luz = hasLighting ? 'Sí, con iluminación LED' : 'No (sin iluminación)';
+                const zona = calcZone.value;
+                const estimado = calcResult.textContent;
+
+                const mensaje = `Hola LuminaLab, me gustaría solicitar una cotización formal:\n\n` +
+                                `• Tipo de anuncio: ${tipo}\n` +
+                                `• Medidas aproximadas: ${ancho}m x ${alto}m\n` +
+                                `• Iluminación: ${luz}\n` +
+                                `• Zona de instalación: ${zona}\n` +
+                                `• Rango estimado en web: ${estimado} MXN`;
+
+                const phoneNumber = '523300000000'; // Reemplazar por el número real del cliente
+                const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(mensaje)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // Inicializar cálculo al cargar
+            updateCalculation();
+        });
+    </script>
+</body>
+</html>

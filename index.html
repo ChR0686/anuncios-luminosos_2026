@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LuminaLab Anuncios | Fabricación e Instalación de Anuncios Luminosos en Guadalajara</title>
+  <meta name="description" content="Especialistas en fabricación, instalación y mantenimiento de anuncios luminosos, letras 3D, cajas de luz y neón flex en Guadalajara y toda la ZMG. Cotiza al instante por WhatsApp o correo." />
+  <meta name="theme-color" content="#0a0a0f" />
+
+  <!-- Open Graph para compartir en WhatsApp, Facebook, etc. -->
+  <meta property="og:title" content="LuminaLab Anuncios — Haz que tu negocio brille día y noche" />
+  <meta property="og:description" content="Letras 3D, cajas de luz, neón flex, toldos y mantenimiento LED con 2 años de garantía en Guadalajara y Jalisco." />
+  <meta property="og:type" content="website" />
+
+  <!-- Icono del sitio -->
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-grid">
+  <!-- 1. NAVBAR FIJA -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <!-- Logo Tipográfico Neón -->
+      <a href="#top" class="brand" aria-label="Inicio — LuminaLab Anuncios">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </span>
+        <span class="brand-title">Lumina<span class="text-cyan text-glow-cyan">Lab</span></span>
+      </a>
+
+      <!-- Enlaces de Navegación (Desktop) -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cotizar">Cotizar</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <!-- Botón rápido WhatsApp & Menú Móvil -->
+      <div class="header-actions">
+        <a href="https://wa.me/523313861659?text=Hola%20LuminaLab%2C%20me%20interesa%20cotizar%20un%20anuncio%20luminoso." target="_blank" rel="noopener noreferrer" class="btn-wa-pill">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.92 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <button type="button" id="mobileMenuBtn" class="menu-toggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <a href="#servicios" class="mobile-link">Servicios</a>
+      <a href="#galeria" class="mobile-link">Galería</a>
+      <a href="#proceso" class="mobile-link">Proceso</a>
+      <a href="#cotizar" class="mobile-link">Cotizar</a>
+      <a href="#contacto" class="mobile-link">Contacto</a>
+      <a href="https://wa.me/523313861659?text=Hola%20LuminaLab%2C%20me%20interesa%20cotizar%20un%20anuncio%20luminoso." target="_blank" rel="noopener noreferrer" class="btn-wa-solid mobile-wa">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.92 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+        </svg>
+        <span>Contactar por WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+      <div class="blob blob-cyan" aria-hidden="true"></div>
+      <div class="blob blob-magenta" aria-hidden="true"></div>
+      <div class="blob blob-amber" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <!-- Badge superior -->
+        <div class="hero-badge">
+          <span class="pulse-ping" aria-hidden="true"></span>
+          <span>Fabricación e instalación en toda la ZMG</span>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="hero-title">
+          Haz que tu negocio <br class="br-sm" />
+          <span class="text-cyan text-glow-cyan neon-flicker">brille día y noche</span>
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="hero-subtitle">
+          Especialistas en fabricación, instalación y mantenimiento de anuncios luminosos, letras 3D, cajas de luz y neón flex en Guadalajara y Jalisco. Transformamos tu fachada en un imán de clientes.
+        </p>
+
+        <!-- Botones de Acción -->
+        <div class="hero-cta">
+          <a href="#cotizar" class="btn btn-neon-cyan">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="11" x2="10" y2="11" />
+              <line x1="14" y1="11" x2="16" y2="11" />
+              <line x1="8" y1="15" x2="10" y2="15" />
+              <line x1="14" y1="15" x2="16" y2="15" />
+            </svg>
+            <span>Cotizar mi Anuncio</span>
+          </a>
+          <a href="#galeria" class="btn btn-ghost">
+            <svg class="text-amber" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Ver Trabajos</span>
+          </a>
+        </div>
+
+        <!-- Métricas de confianza -->
+        <div class="hero-metrics">
+          <div>
+            <p class="metric-value text-amber text-glow-amber">+350</p>
+            <p class="metric-label">Anuncios instalados</p>
+          </div>
+          <div>
+            <p class="metric-value text-cyan text-glow-cyan">2 Años</p>
+            <p class="metric-label">Garantía en iluminación LED</p>
+          </div>
+          <div class="metric-span">
+            <p class="metric-value text-white">100%</p>
+            <p class="metric-label">Materiales resistentes al sol y lluvia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE SERVICIOS -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow text-cyan">Nuestros Servicios</span>
+          <h2>Soluciones luminosas a la medida de tu marca</h2>
+          <p>Fabricamos en taller propio con acrílicos de alto impacto, aluminio anodizado y módulos LED certificados IP67.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Servicio 1 -->
+          <article class="card-neon service-card group" data-accent="cyan">
+            <div>
+              <div class="service-icon icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 7 4 4 20 4 20 7" />
+                  <line x1="9" y1="20" x2="15" y2="20" />
+                  <line x1="12" y1="4" x2="12" y2="20" />
+                </svg>
+              </div>
+              <h3>Letras 3D en Acrílico y Aluminio</h3>
+              <p>Elegancia y volumen real para tu fachada. Disponibles en versión <strong>retroiluminada (efecto halo)</strong> o iluminadas al frente con luz fría, cálida o RGB.</p>
+            </div>
+            <button type="button" class="service-link text-cyan select-service-btn" data-service="letras3d">
+              <span>Alta durabilidad exterior · Cotizar</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="card-neon service-card group" data-accent="amber">
+            <div>
+              <div class="service-icon icon-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <rect x="6" y="8" width="12" height="8" rx="1" />
+                </svg>
+              </div>
+              <h3>Cajas de Luz (Lightboxes)</h3>
+              <p>Fabricadas en estructura metálica reforzada con vista en <strong>lona translúcida tensada o acrílico</strong>. Máxima visibilidad a distancia a una excelente inversión.</p>
+            </div>
+            <button type="button" class="service-link text-amber select-service-btn" data-service="caja">
+              <span>Una o doble vista · Cotizar</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="card-neon service-card group" data-accent="magenta">
+            <div>
+              <div class="service-icon icon-magenta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v3m0 12v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M3 12h3m12 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12" />
+                </svg>
+              </div>
+              <h3>Neón Flex Personalizado</h3>
+              <p>Ideales para interiores, restaurantes, barberías, oficinas y eventos. Bases en acrílico cristal cortado a láser con colores vibrantes, seguros y de bajo consumo.</p>
+            </div>
+            <button type="button" class="service-link text-magenta select-service-btn" data-service="neon">
+              <span>Listos para conectar · Cotizar</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article class="card-neon service-card group" data-accent="indigo">
+            <div>
+              <div class="service-icon icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                  <path d="M2 7h20" />
+                  <path d="M9 22v-6h6v6" />
+                </svg>
+              </div>
+              <h3>Toldos y Estructuras Metálicas</h3>
+              <p>Diseño, herrería y montaje de toldos luminosos, faldones en panel de aluminio compuesto (Alucobond) y marcos estructurales para plazas comerciales.</p>
+            </div>
+            <button type="button" class="service-link text-indigo select-service-btn" data-service="toldo">
+              <span>Ingeniería y montaje seguro · Cotizar</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <!-- Servicio 5 -->
+          <article class="card-neon service-card group" data-accent="emerald">
+            <div>
+              <div class="service-icon icon-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </div>
+              <h3>Mantenimiento y Reparación LED</h3>
+              <p>¿Tu anuncio parpadea o está parcialmente apagado? Realizamos diagnóstico, cambio de fuentes de poder, módulos LED, limpieza y renovación de lonas.</p>
+            </div>
+            <a href="https://wa.me/523313861659?text=Hola%20LuminaLab%2C%20necesito%20mantenimiento%20o%20reparaci%C3%B3n%20para%20mi%20anuncio%20luminoso." target="_blank" rel="noopener noreferrer" class="service-link text-emerald">
+              <span>Servicio rápido en ZMG</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Servicio 6 -->
+          <article class="card-neon service-card group" data-accent="sky">
+            <div>
+              <div class="service-icon icon-sky" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="10" rx="2" />
+                  <line x1="12" y1="13" x2="12" y2="21" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                </svg>
+              </div>
+              <h3>Señalización Corporativa y Directorios</h3>
+              <p>Identificación interior y exterior para edificios, clínicas y empresas. Directorios en acrílico, tótems informativos y señalética con acabados profesionales.</p>
+            </div>
+            <a href="https://wa.me/523313861659?text=Hola%20LuminaLab%2C%20me%20interesa%20cotizar%20se%C3%B1alizaci%C3%B3n%20corporativa%20o%20directorios." target="_blank" rel="noopener noreferrer" class="service-link text-sky">
+              <span>Acabados premium</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALERÍA DE PROYECTOS CON FILTROS INTERACTIVOS -->
+    <section id="galeria" class="section section-band">
+      <div class="container">
+        <div class="gallery-head">
+          <div>
+            <span class="eyebrow text-amber">Portafolio</span>
+            <h2>Proyectos que ya están brillando</h2>
+          </div>
+
+          <!-- Botones de Filtro -->
+          <div class="filter-group" id="galleryFilters" role="tablist" aria-label="Filtrar proyectos">
+            <button type="button" data-filter="all" class="filter-btn is-active" role="tab" aria-selected="true">Todos</button>
+            <button type="button" data-filter="letras" class="filter-btn" data-color="cyan" role="tab" aria-selected="false">Letras 3D</button>
+            <button type="button" data-filter="neon" class="filter-btn" data-color="magenta" role="tab" aria-selected="false">Neón Flex</button>
+            <button type="button" data-filter="cajas" class="filter-btn" data-color="amber" role="tab" aria-selected="false">Cajas de Luz</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Proyecto 1 -->
+          <article class="gallery-item card-neon" data-category="letras">
+            <div class="preview preview-cyan">
+              <span class="sign-nova">NOVA DENTAL</span>
+              <span class="cat-badge cat-cyan">Letras 3D</span>
+            </div>
+            <div class="gallery-body">
+              <h3>Clínica Nova Dental</h3>
+              <p>Letras 3D en aluminio negro con acrílico blanco opal e iluminación LED frontal neutra.</p>
+              <div class="gallery-loc">
+                <svg class="text-cyan" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Zapopan, Providencia</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 2 -->
+          <article class="gallery-item card-neon" data-category="neon">
+            <div class="preview preview-magenta">
+              <span class="sign-cafe neon-flicker">¡Más Café!</span>
+              <span class="cat-badge cat-magenta">Neón Flex</span>
+            </div>
+            <div class="gallery-body">
+              <h3>Café Bruma</h3>
+              <p>Letrero neón flex bicolor (magenta y blanco cálido) sobre base de acrílico cristal cortado a láser.</p>
+              <div class="gallery-loc">
+                <svg class="text-magenta" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Guadalajara, Col. Americana</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 3 -->
+          <article class="gallery-item card-neon" data-category="cajas">
+            <div class="preview preview-amber">
+              <div class="sign-farmacia">FARMACIA 24H</div>
+              <span class="cat-badge cat-amber">Caja de Luz</span>
+            </div>
+            <div class="gallery-body">
+              <h3>Farmacia Central</h3>
+              <p>Caja de luz doble vista de 3.0 × 1.2 m en lona translúcida de alta resolución e iluminación LED interior.</p>
+              <div class="gallery-loc">
+                <svg class="text-amber" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Tlaquepaque, Centro</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 4 -->
+          <article class="gallery-item card-neon" data-category="letras">
+            <div class="preview preview-gold">
+              <span class="sign-valentino">VALENTINO</span>
+              <span class="cat-badge cat-cyan">Letras 3D</span>
+            </div>
+            <div class="gallery-body">
+              <h3>Boutique Valentino</h3>
+              <p>Letras metálicas con acabado dorado cepillado e iluminación indirecta tipo halo cálido.</p>
+              <div class="gallery-loc">
+                <svg class="text-cyan" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Zapopan, Puerta de Hierro</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 5 -->
+          <article class="gallery-item card-neon" data-category="neon">
+            <div class="preview preview-barber">
+              <span class="sign-barber">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                  <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                  <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                </svg>
+                BARBER STUDIO
+              </span>
+              <span class="cat-badge cat-magenta">Neón Flex</span>
+            </div>
+            <div class="gallery-body">
+              <h3>The Barber Studio</h3>
+              <p>Logotipo en neón flex cian eléctrico instalado en muro principal de recepción con regulador de brillo.</p>
+              <div class="gallery-loc">
+                <svg class="text-magenta" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Tonalá, Jalisco</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 6 -->
+          <article class="gallery-item card-neon" data-category="cajas">
+            <div class="preview preview-fitness">
+              <div class="sign-fitness">FITNESS CLUB</div>
+              <span class="cat-badge cat-amber">Caja de Luz</span>
+            </div>
+            <div class="gallery-body">
+              <h3>Apex Fitness Club</h3>
+              <p>Caja de luz exterior en acrílico con recorte de vinil translúcido y marco de aluminio negro mate.</p>
+              <div class="gallery-loc">
+                <svg class="text-amber" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Guadalajara, Chapalita</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NUESTRO PROCESO EN 4 PASOS -->
+    <section id="proceso" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow text-magenta">Cómo trabajamos</span>
+          <h2>De la idea a tu fachada iluminada</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="card-neon process-card">
+            <span class="step-bg step-cyan" aria-hidden="true">01</span>
+            <div class="process-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+                <path d="m14.5 12.5 2-2" />
+                <path d="m11.5 9.5 2-2" />
+                <path d="m8.5 6.5 2-2" />
+                <path d="m17.5 15.5 2-2" />
+              </svg>
+            </div>
+            <h3>Asesoría y Medición</h3>
+            <p>Visitamos tu local o revisamos fotos de tu fachada para recomendarte el tamaño, material y tipo de luz ideal.</p>
+          </article>
+
+          <article class="card-neon process-card">
+            <span class="step-bg step-amber" aria-hidden="true">02</span>
+            <div class="process-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+            </div>
+            <h3>Diseño y Render 3D</h3>
+            <p>Te enviamos una vista previa realista de cómo lucirá tu anuncio de día y de noche antes de entrar a producción.</p>
+          </article>
+
+          <article class="card-neon process-card">
+            <span class="step-bg step-magenta" aria-hidden="true">03</span>
+            <div class="process-icon icon-magenta" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+              </svg>
+            </div>
+            <h3>Fabricación en Taller</h3>
+            <p>Corte CNC y láser de precisión, armado con aluminio/acrílico y pruebas eléctricas rigurosas con módulos LED IP67.</p>
+          </article>
+
+          <article class="card-neon process-card">
+            <span class="step-bg step-emerald" aria-hidden="true">04</span>
+            <div class="process-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Instalación y Garantía</h3>
+            <p>Montaje limpio y seguro por técnicos capacitados. Incluye 2 años de garantía en iluminación y fuente de poder.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CALCULADORA / FORMULARIO INTERACTIVO DE COTIZACIÓN -->
+    <section id="cotizar" class="section calc-section">
+      <div class="blob blob-calc" aria-hidden="true"></div>
+      <div class="container container-narrow">
+        <div class="section-head">
+          <span class="eyebrow text-cyan">Presupuesto Estimado</span>
+          <h2>Calcula tu anuncio en segundos</h2>
+          <p>Obtén un rango orientativo en MXN y envíanos los detalles directo a WhatsApp o correo para darte una cotización formal.</p>
+        </div>
+
+        <div class="card-neon calc-card">
+          <div class="calc-grid">
+            <!-- Controles -->
+            <div class="calc-controls">
+              <div class="field">
+                <label for="calcType">Tipo de Anuncio</label>
+                <select id="calcType">
+                  <option value="letras3d" data-min="5500" data-max="7500">Letras 3D (Acrílico / Aluminio)</option>
+                  <option value="caja" data-min="2800" data-max="4000">Caja de Luz (Lona / Acrílico)</option>
+                  <option value="neon" data-min="3800" data-max="5200">Neón Flex Personalizado</option>
+                  <option value="toldo" data-min="3200" data-max="4800">Toldo / Estructura Luminosa</option>
+                </select>
+              </div>
+
+              <div class="two-col">
+                <div class="field">
+                  <div class="range-head">
+                    <label for="calcWidth">Ancho</label>
+                    <output id="widthVal" for="calcWidth" class="text-cyan">2.0 m</output>
+                  </div>
+                  <input id="calcWidth" type="range" min="0.5" max="8" step="0.5" value="2" />
+                  <div class="range-bounds"><span>0.5m</span><span>8m</span></div>
+                </div>
+
+                <div class="field">
+                  <div class="range-head">
+                    <label for="calcHeight">Alto</label>
+                    <output id="heightVal" for="calcHeight" class="text-cyan">0.8 m</output>
+                  </div>
+                  <input id="calcHeight" type="range" min="0.3" max="3" step="0.1" value="0.8" />
+                  <div class="range-bounds"><span>0.3m</span><span>3m</span></div>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field">
+                  <span class="label-text">¿Con iluminación LED?</span>
+                  <div class="toggle-grid">
+                    <button type="button" id="lightYes" class="toggle-btn is-active" aria-pressed="true">Sí, con luz</button>
+                    <button type="button" id="lightNo" class="toggle-btn" aria-pressed="false">No (sin luz)</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="calcZone">Zona de Instalación</label>
+                  <select id="calcZone">
+                    <option value="Guadalajara">Guadalajara</option>
+                    <option value="Zapopan">Zapopan</option>
+                    <option value="Tlaquepaque">Tlaquepaque</option>
+                    <option value="Tonalá">Tonalá</option>
+                    <option value="Tlajomulco">Tlajomulco</option>
+                    <option value="Otro municipio de Jalisco">Otro municipio de Jalisco</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="clientNotes">Nombre de tu negocio o detalles (opcional)</label>
+                <input id="clientNotes" type="text" placeholder="Ej. Café Bruma, instalación en segundo piso, luz cálida..." />
+              </div>
+            </div>
+
+            <!-- Panel de Resultado en Tiempo Real -->
+            <div class="calc-result-box">
+              <div>
+                <span class="result-eyebrow">Rango Estimado Orientativo</span>
+                <div class="result-amount-wrap">
+                  <p id="calcResult" class="result-amount text-amber text-glow-amber">$8,800 – $12,000</p>
+                  <span class="result-unit">MXN (Aproximado)</span>
+                </div>
+                <p class="result-disclaimer">
+                  *El precio final puede variar según la altura de instalación, tipografía y complejidad del diseño.
+                </p>
+              </div>
+
+              <div class="result-actions">
+                <button type="button" id="sendWaBtn" class="btn-wa-solid btn-block">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.92 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+                  </svg>
+                  <span>Enviar cotización por WhatsApp</span>
+                </button>
+                <a id="sendEmailBtn" href="mailto:christian.nanotec@gmail.com" class="btn btn-mail btn-block">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  <span>Enviar por correo</span>
+                </a>
+                <p class="result-note">Respuesta rápida en horario hábil · WhatsApp 33 1386 1659</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER COMPLETO -->
+  <footer id="contacto" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Columna 1: Marca -->
+        <div>
+          <a href="#top" class="brand footer-brand">
+            <span class="brand-mark brand-mark-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </span>
+            <span class="brand-title brand-title-sm">Lumina<span class="text-cyan">Lab</span></span>
+          </a>
+          <p class="footer-desc">
+            Especialistas en hacer destacar tu marca con anuncios luminosos de alta calidad en toda el Área Metropolitana de Guadalajara.
+          </p>
+          <div class="social-row">
+            <a href="https://wa.me/523313861659?text=Hola%20LuminaLab%2C%20me%20interesa%20cotizar%20un%20anuncio%20luminoso." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-btn social-emerald">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.92 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+              </svg>
+            </a>
+            <a href="tel:+523313861659" aria-label="Llamar por teléfono" class="social-btn social-amber">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </a>
+            <a href="mailto:christian.nanotec@gmail.com" aria-label="Enviar correo electrónico" class="social-btn social-cyan">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna 2: Enlaces -->
+        <div>
+          <h4>Navegación</h4>
+          <ul class="footer-list">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galería de Proyectos</a></li>
+            <li><a href="#proceso">Nuestro Proceso</a></li>
+            <li><a href="#cotizar">Calculadora de Cotización</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Horarios -->
+        <div>
+          <h4>Horarios de Atención</h4>
+          <ul class="footer-hours">
+            <li><span>Lunes a Viernes:</span><span>9:00 – 18:30</span></li>
+            <li><span>Sábados:</span><span>9:00 – 14:00</span></li>
+            <li><span>Domingos:</span><span class="text-dim">Cerrado</span></li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Cobertura y Contacto -->
+        <div>
+          <h4>Cobertura y Contacto</h4>
+          <p class="footer-contact-item">
+            <svg class="text-cyan" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Guadalajara, Zapopan, Tlaquepaque, Tonalá y Tlajomulco.</span>
+          </p>
+          <a href="tel:+523313861659" class="footer-contact-link">
+            <svg class="text-amber" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>+52 33 1386 1659</span>
+          </a>
+          <a href="mailto:christian.nanotec@gmail.com" class="footer-contact-link">
+            <svg class="text-magenta" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>christian.nanotec@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Barra Inferior -->
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> LuminaLab Anuncios. Todos los derechos reservados.</p>
+        <p>Sitio web desarrollado por <strong>Christian Reyes</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/523313861659?text=Hola%20LuminaLab%2C%20me%20interesa%20cotizar%20un%20anuncio%20luminoso." target="_blank" rel="noopener noreferrer" class="fab-whatsapp" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.92 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+    </svg>
+  </a>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
